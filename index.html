@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多巴胺日记本 · 记录美好日常</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🌈 多巴胺日记本</div>
+            <div class="nav-tools">
+                <button id="undoBtn" class="nav-btn">↶ 撤销</button>
+                <button id="prevPage" class="nav-btn">◀ 上一页</button>
+                <span class="page-indicator">第 <span id="pageNum">1</span> / <span id="totalNum">1</span> 页</span>
+                <button id="nextPage" class="nav-btn">下一页 ▶</button>
+                <button id="addPage" class="nav-btn primary">+ 新建一页</button>
+                <button id="delPage" class="nav-btn danger">删除本页</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 日记本主体 -->
+    <section class="diary-section">
+        <div class="book-wrapper">
+            <div class="book" id="book">
+                <!-- 左页 -->
+                <div class="page page-left">
+                    <div class="page-content">
+                        <div class="photo-area" id="photoArea">
+                            <div class="photo-placeholder" id="photoPlaceholder">
+                                <span>📷</span>
+                                <p>点击上传照片</p>
+                            </div>
+                            <img id="photoImg" src="" alt="日记照片" style="display:none;">
+                            <button id="deletePhotoBtn" class="photo-delete" style="display:none;">×</button>
+                            <input type="file" id="photoUpload" accept="image/*" hidden>
+                        </div>
+                        <div class="sticker-tray">
+                            <p class="tray-title">✨ 贴纸（拖拽到右页）</p>
+                            <div class="stickers">
+                                <span class="sticker-item" draggable="true">⭐</span>
+                                <span class="sticker-item" draggable="true">🌸</span>
+                                <span class="sticker-item" draggable="true">🍬</span>
+                                <span class="sticker-item" draggable="true">🎀</span>
+                                <span class="sticker-item" draggable="true">🌈</span>
+                                <span class="sticker-item" draggable="true">💖</span>
+                                <span class="sticker-item" draggable="true">🌙</span>
+                                <span class="sticker-item" draggable="true">🍭</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 书脊 -->
+                <div class="book-spine"></div>
+                
+                <!-- 右页 -->
+                <div class="page page-right" id="rightPage">
+                    <div class="page-content">
+                        <div class="date-input">
+                            <input type="date" id="diaryDate" class="date-field">
+                        </div>
+                        <div class="title-input">
+                            <input type="text" id="diaryTitle" class="title-field" placeholder="今天的标题...">
+                        </div>
+                        <div class="text-area" id="diaryText" contenteditable="true" placeholder="写下今天的心情...">
+                        </div>
+                        <div class="mood-selector">
+                            <span>今日心情：</span>
+                            <span class="mood-btn" data-mood="😊">😊</span>
+                            <span class="mood-btn" data-mood="🥳">🥳</span>
+                            <span class="mood-btn" data-mood="😌">😌</span>
+                            <span class="mood-btn" data-mood="😢">😢</span>
+                            <span class="mood-btn" data-mood="😤">😤</span>
+                            <span class="mood-btn" data-mood="🤔">🤔</span>
+                        </div>
+                    </div>
+                    <!-- 贴纸容器 -->
+                    <div class="stickers-layer" id="stickersLayer"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部提示 -->
+    <footer class="footer">
+        <p>💡 提示：贴纸悬停显示删除按钮 | 照片右上角可删除 | 顶部撤销按钮可撤回误操作</p>
+        <p class="copyright">©2026 多巴胺日记本 · 每一天都值得被记录</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
